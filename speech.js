@@ -22,7 +22,7 @@ async function audioFromVideo(file){
   status('استخراج الصوت من الفيديو (يعمل بسرعة تشغيل الفيديو)…');
   await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('تعذر فتح الفيديو لاستخراج الصوت'));});
   const duration=video.duration||0;
-  if(!video.captureStream&&!video.mozCaptureStream)throw new Error('هذا المتصفح لا يدعم استخراج الصوت من الفيديو. جرّب Chrome محدثًا.');
+  if(!window.MediaRecorder||!ctx.createMediaStreamDestination)throw new Error('هذا المتصفح لا يدعم استخراج الصوت محليًا. جرّب Chrome محدثًا.');
   const source=ctx.createMediaElementSource(video),dest=ctx.createMediaStreamDestination(),silent=ctx.createGain();
   silent.gain.value=0;source.connect(dest);source.connect(silent);silent.connect(ctx.destination);
   const stream=dest.stream;
@@ -38,7 +38,7 @@ async function audioFromVideo(file){
   const blob=new Blob(chunks,{type:mime});
   if(!blob.size)throw new Error('لم يتم العثور على مسار صوتي في الفيديو.');
   const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());
-  const input=decoded.getChannelData(0),srcRate=decoded.sampleRate,targetRate=16000;
+  const input=decoded.getChannelData(0),srcRate=decoded.sampleRate,targetRate=16000;let energy=0;for(let i=0;i<input.length;i+=100)energy+=Math.abs(input[i]);if(energy/Math.ceil(input.length/100)<0.0005)throw new Error('لم يتم التقاط صوت واضح من الفيديو. تأكد أن الفيديو يحتوي على صوت.');
   const length=Math.floor(input.length*targetRate/srcRate),out=new Float32Array(length),ratio=srcRate/targetRate;
   for(let i=0;i<length;i++){const pos=i*ratio,left=Math.floor(pos),frac=pos-left;out[i]=input[left]*(1-frac)+(input[Math.min(left+1,input.length-1)]||0)*frac}
   stream.getTracks().forEach(t=>t.stop());
@@ -59,13 +59,13 @@ $('#speechBtn').addEventListener('click',async()=>{
   const asr=await getPipeline();
   if(cancelRequested)throw new Error('تم إيقاف العملية');
   status('تفريغ الكلام باللغة المنطوقة… قد يستغرق وقتًا على الهاتف.');
-  const common={chunk_length_s:30,stride_length_s:5};
-  const original=await asr(audio.slice(),{...common,language:'arabic',task:'transcribe'});
+  const common={chunk_length_s:30,stride_length_s:5},language=$('#speechLanguage').value;
+  const original=await asr(audio.slice(),{...common,language,task:'transcribe'});
   $('#transcriptText').value=original.text?.trim()||'';
   progress(55);
   if(cancelRequested)throw new Error('تم إيقاف العملية');
   status('إنشاء الترجمة الإنجليزية محليًا…');
-  const translated=await asr(audio.slice(),{...common,language:'arabic',task:'translate'});
+  const translated=await asr(audio.slice(),{...common,language,task:'translate'});
   $('#translationText').value=translated.text?.trim()||'';
   progress(100);status('اكتمل التفريغ والترجمة. يمكنك تعديل النص قبل استخدامه.');
  }catch(e){console.error(e);status('تعذر إكمال التفريغ: '+(e.message||'خطأ غير معروف'));}finally{
