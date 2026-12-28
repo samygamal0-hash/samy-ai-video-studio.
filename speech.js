@@ -22,6 +22,7 @@ async function audioFromVideo(file){
   status('استخراج الصوت من الفيديو (يعمل بسرعة تشغيل الفيديو)…');
   await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('تعذر فتح الفيديو لاستخراج الصوت'));});
   const duration=video.duration||0;
+  if(duration>600)throw new Error('مدة الفيديو أطول من 10 دقائق في النسخة التجريبية. قص الفيديو أولًا.');
   if(!window.MediaRecorder||!ctx.createMediaStreamDestination)throw new Error('هذا المتصفح لا يدعم استخراج الصوت محليًا. جرّب Chrome محدثًا.');
   const source=ctx.createMediaElementSource(video),dest=ctx.createMediaStreamDestination(),silent=ctx.createGain();
   silent.gain.value=0;source.connect(dest);source.connect(silent);silent.connect(ctx.destination);
@@ -32,7 +33,7 @@ async function audioFromVideo(file){
   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
   const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error('فشل تسجيل الصوت'))});
   recorder.start(1000);
-  await video.play();
+  await ctx.resume();await video.play();
   await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('حدث خطأ أثناء قراءة صوت الفيديو'))});
   recorder.stop();await stopped;
   const blob=new Blob(chunks,{type:mime});
