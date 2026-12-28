@@ -27,7 +27,7 @@
 <div class="button-row"><button id="previewStart" class="secondary-btn">معاينة من البداية</button><button id="setFull" class="secondary-btn">إلغاء القص</button></div></div>
 <section class="speech-panel">
 <div class="panel-title">تفريغ الكلام وترجمته</div>
-<p class="muted speech-note">يعالج الصوت على جهازك باستخدام Whisper. أول تشغيل يحتاج تنزيل النموذج (قد يتجاوز 100 MB)، وبعد التخزين المؤقت لا يحتاج تنزيله كل مرة. الترجمة المتاحة حاليًا إلى الإنجليزية.</p>
+<p class="muted speech-note">يعالج الصوت على جهازك باستخدام Whisper. أول تشغيل يحتاج اتصالًا بالإنترنت لتنزيل النموذج وتخزينه مؤقتًا. استخدم فيديو لا يتجاوز 3 دقائق، واترك الصفحة مفتوحة أثناء استخراج الصوت والمعالجة. الترجمة المتاحة حاليًا إلى الإنجليزية.</p>
 <label class="field">لغة الكلام في الفيديو<select id="speechLanguage"><option value="arabic" selected>العربية</option><option value="english">الإنجليزية</option><option value="french">الفرنسية</option><option value="spanish">الإسبانية</option><option value="german">الألمانية</option></select></label>
 <div class="speech-actions"><button id="speechBtn" class="secondary-btn" type="button">تفريغ الكلام وترجمته للإنجليزية</button><button id="speechCancel" class="secondary-btn" type="button" hidden>إيقاف</button></div>
 <progress id="speechProgress" max="100" value="0" hidden></progress>
@@ -47,7 +47,7 @@
 <article class="tool-card active-tool"><span class="tool-icon">✂</span><b>قص وتصدير</b><small>تصدير WebM من الجهاز</small><span class="status-dot">جاهزة</span></article>
 <article class="tool-card active-tool"><span class="tool-icon">T</span><b>كتابة على الفيديو</b><small>عنوان أو نص ثابت</small><span class="status-dot">جاهزة</span></article>
 <article class="tool-card active-tool"><span class="tool-icon">♫</span><b>تحكم بالصوت</b><small>مستوى الصوت أثناء التصدير</small><span class="status-dot">جاهزة</span></article>
-<article class="tool-card active-tool"><span class="tool-icon">CC</span><b>تفريغ وترجمة تلقائية</b><small>Whisper محلي داخل المتصفح</small><span class="status-dot">تجريبية</span></article>
+<article class="tool-card active-tool"><span class="tool-icon">CC</span><b>تفريغ وترجمة تلقائية</b><small>Whisper محلي داخل المتصفح — نسخة تجريبية</small><span class="status-dot">تجريبية</span></article>
 <article class="tool-card"><span class="tool-icon">✧</span><b>توليد فيديو بالذكاء الاصطناعي</b><small>يتطلب مزودًا خارجيًا أو نموذجًا محليًا</small><span class="soon">مرحلة لاحقة</span></article>
 </div></section>
 <section class="projects-section"><div class="section-head"><div><span class="kicker">03 / LIBRARY</span><h2>مشروعاتك المحفوظة</h2></div><button id="refreshProjects" class="text-btn">تحديث</button></div><div id="projectList" class="project-list"><div class="empty-projects">لا توجد مشروعات محفوظة بعد.</div></div></section>
