@@ -1,32 +1,24 @@
-# SAMY AI VIDEO STUDIO — Mobile MVP
+# SAMY AI VIDEO STUDIO
 
-Mobile-first, installable PWA starter for Android. This first milestone provides:
-- Arabic-first responsive workspace
-- Local video file selection and browser preview
-- Basic in/out range markers for planning a cut
-- Local project metadata + original video Blob stored in IndexedDB
-- PWA manifest and offline app-shell cache
+Mobile-first, installable PWA video workspace for Android and desktop browsers.
 
-## Honest scope of this milestone
-This is an MVP shell, not a finished nonlinear editor. The range markers currently save edit decisions but do not render/export a trimmed MP4. Subtitle transcription, denoising, AI generation, and final export are not implemented yet. No uploaded media is sent to a SAMY server by this code. The interface uses a local system-font stack; no Google Fonts request is required.
+## Implemented in this release
+- Original video aspect ratio is used for preview by default; optional 9:16, 16:9, and 1:1 output canvases.
+- Local video import and playback.
+- Start/end trim controls.
+- Export of the selected range to WebM using browser MediaRecorder and canvas capture.
+- Optional on-video text overlay.
+- Playback/output volume control (where supported by browser capture).
+- Save and reopen projects, including source media, in IndexedDB.
+- Updated service-worker cache to ensure deployed clients receive the new app shell.
 
-## Deploy to GitHub Pages
-1. This project is in the public repository `samy-ai-video-studio.` under `samygamal0-hash`.
-2. Files are placed in the repository root.
-3. In Settings → Pages, choose deploy from `main` / root.
-4. Open the HTTPS Pages URL shown in Settings → Pages in Chrome on Android, then use browser menu → Add to Home screen / Install app.
+## Important format and device limitations
+The current browser-only export produces **WebM**, not MP4. Export runs in real time (a 60-second clip takes about 60 seconds) and the page must remain open. Audio capture depends on browser support; some mobile browsers may export video without audio. Use an up-to-date Chrome browser for best results. Very long/high-resolution clips may exceed phone memory or storage; start with a short test clip. No guarantee is made that every MOV/HEVC codec is supported by the browser.
 
-## Next engineering milestones
-1. Validate on-device codec support and storage quotas.
-2. Implement reliable trim/transcode export using browser-native media APIs where supported, with a clear fallback.
-3. Add audio mixing and text overlays.
-4. Add local speech-to-text with an optional downloadable model after performance testing.
-5. Evaluate image/video generation only after memory, thermal, and runtime tests.
+Automatic speech transcription/translation, advanced noise reduction, AI video generation, multi-track editing, and MP4 transcoding are not implemented in this release. They require substantial models or external services. No paid API, cloud upload, account connection, or subscription is activated. Those require explicit approval and may introduce costs.
 
-## Storage
-Projects and their source media are stored in this browser's IndexedDB. Clearing browser/site data can remove them. Keep a separate backup of source footage.
+## Privacy and storage
+Source media and projects remain in the browser's local IndexedDB. This code does not upload selected videos to a SAMY server. Clearing site/browser data can delete saved projects. Keep original footage backed up separately.
 
-## Costs and integrations
-This repository currently configures no paid subscriptions, payment SDKs, analytics, cloud AI APIs, or external account connections. GitHub Pages is static hosting. Any future paid provider or external AI service requires explicit owner approval before activation.
-
-See [PRIVACY.md](PRIVACY.md) and [ROADMAP.md](ROADMAP.md).
+## Deploy
+GitHub Pages serves this static app. The service worker uses a versioned cache and claims clients on activation. If an old screen remains open, close it and reopen the Pages URL; if needed, clear this site's cached data in Chrome.
