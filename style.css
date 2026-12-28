@@ -19,4 +19,12 @@
 .open-project,.delete-project{border-radius:8px;padding:7px 10px;font-size:10px}
 .open-project{border:1px solid #31566c;background:#15354a;color:#bfeaff}
 .primary-btn:disabled{opacity:.55}
-\n#previewWrap{position:relative;overflow:hidden}#videoPreview{object-fit:contain}\n
+
+#previewWrap{position:relative;overflow:hidden}#videoPreview{object-fit:contain}
+
+.speech-panel{display:grid;gap:10px;border:1px solid #31566c;border-radius:13px;padding:13px;background:#0d2231}
+.speech-note{line-height:1.8;margin:0}
+.speech-actions{display:flex;gap:8px}
+.speech-actions .secondary-btn{flex:1}
+#speechProgress{width:100%;height:8px;accent-color:#52b8e5}
+.speech-panel textarea{direction:auto;min-height:110px}
