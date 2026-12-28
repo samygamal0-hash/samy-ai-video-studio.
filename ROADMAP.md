@@ -1,22 +1,25 @@
 # Engineering roadmap
 
-## Current MVP
-- Arabic-first mobile PWA shell.
-- Local video file selection and browser playback.
-- In/out markers for edit planning (not a rendered cut).
-- Save project metadata and source video Blob in IndexedDB.
-- Installable manifest and app-shell service worker.
+## Implemented
+- Arabic-first mobile PWA.
+- Video import and preview preserving source orientation.
+- Output aspect presets: source, 9:16, 16:9, 1:1.
+- Start/end trim selection.
+- Browser-side WebM export with canvas video capture and best-effort source audio capture.
+- Optional text overlay.
+- Volume control.
+- IndexedDB project save, reopen, and delete.
+- Versioned service-worker cache.
 
-## Next milestones (must be implemented and tested before being advertised as available)
-1. Timeline and caption editor with editable segments.
-2. SRT import/export and word-level caption timing tools.
-3. Reliable trim/render pipeline, codec validation, progress, cancellation, and export verification on Android 16.
-4. Optional on-device speech recognition model download with explicit storage and performance warnings.
-5. Audio cleanup and loudness tools, tested against real phone recordings.
-6. Auto-edit suggestions with user approval before destructive edits.
-7. Backup/restore and storage quota management.
+## Remaining work
+1. Test/export compatibility across Android devices, iOS Safari, and desktop browsers; add robust codec diagnostics and audio fallback.
+2. MP4/H.264 export (requires a WASM transcoder such as FFmpeg.wasm and careful mobile-memory testing).
+3. Multi-clip timeline, transitions, crop/position controls, text styling, and subtitle tracks.
+4. Speech-to-text and translation using an optional model or a user-approved provider.
+5. Dedicated noise reduction, equalization, loudness normalization, and audio mixing.
+6. AI video/image generation through an explicitly selected provider or tested on-device model.
 
-## Constraints
-- GitHub Pages is static hosting only; it does not process media or run a private backend.
-- Local AI inference depends on model size, RAM, browser support, thermal limits, and available storage.
-- No paid API, subscription, cloud upload, or credit-based provider may be enabled without the owner's explicit approval.
+## Guardrails
+- GitHub Pages is static hosting only; no server-side media processing.
+- No cloud upload, paid API, subscription, or external provider may be activated without the owner's explicit approval.
+- AI features must not be labeled as available until integrated and tested.
