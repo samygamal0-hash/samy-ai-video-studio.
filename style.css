@@ -19,3 +19,4 @@
 .open-project,.delete-project{border-radius:8px;padding:7px 10px;font-size:10px}
 .open-project{border:1px solid #31566c;background:#15354a;color:#bfeaff}
 .primary-btn:disabled{opacity:.55}
+\n#previewWrap{position:relative;overflow:hidden}#videoPreview{object-fit:contain}\n
