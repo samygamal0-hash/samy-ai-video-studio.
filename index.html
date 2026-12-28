@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07131f"><meta name="description" content="SAMY AI VIDEO STUDIO — استوديو فيديو محمول">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>SAMY AI VIDEO STUDIO</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">S</span><span><b>SAMY AI</b><small>VIDEO STUDIO</small></span></a><div class="top-actions"><span class="local-pill"><i></i> معالجة محلية</span><button id="installBtn" class="icon-btn" hidden aria-label="تثبيت التطبيق">＋</button><button id="langBtn" class="icon-btn" aria-label="Switch language">EN</button></div></header>
+<main id="home" class="shell">
+<section class="hero"><div class="eyebrow">MOBILE CREATOR WORKSPACE</div><h1>استوديو الفيديو<br><em>في جيبك.</em></h1><p>حرّر تسجيلاتك، جهّز الريلز، ونظّم مشروعاتك من هاتفك. ملفاتك تبقى على جهازك في هذه النسخة.</p><div class="hero-meta"><span>● بدون علامة مائية</span><span>● لا يحتاج اشتراكًا</span><span>● تصميم للموبايل</span></div></section>
+<section class="workspace">
+ <div class="section-head"><div><span class="kicker">01 / MEDIA</span><h2>مساحة العمل</h2></div><span class="muted" id="projectCount">0 مشروع</span></div>
+ <label class="import-card" for="videoInput"><span class="upload-icon">↑</span><span><b>استيراد فيديو من الهاتف</b><small>MP4 · MOV · WebM — اختر ملفًا من جهازك</small></span><span class="import-arrow">＋</span></label>
+ <input id="videoInput" type="file" accept="video/*" hidden>
+ <div id="editor" class="editor" hidden>
+   <div class="editor-title"><div><span class="kicker">PREVIEW</span><h3 id="fileName">الفيديو الحالي</h3></div><button id="clearVideo" class="text-btn">إزالة</button></div>
+   <div class="preview-wrap"><video id="videoPreview" controls playsinline preload="metadata"></video><div id="emptyPreview" class="empty-preview">ستظهر معاينة الفيديو هنا</div></div>
+   <div class="media-info"><span id="durationLabel">المدة: —</span><span id="sizeLabel">الحجم: —</span></div>
+   <div class="trim-panel"><div class="trim-heading"><b>نطاق العمل</b><span class="muted">تحديد مبدئي للمقطع</span></div><label>بداية المقطع <output id="startOut">0:00</output><input id="startRange" type="range" min="0" max="100" value="0"></label><label>نهاية المقطع <output id="endOut">0:00</output><input id="endRange" type="range" min="0" max="100" value="100"></label><button id="previewStart" class="secondary-btn">معاينة من نقطة البداية</button></div>
+   <div class="save-row"><button id="saveProject" class="primary-btn">حفظ المشروع على الهاتف</button><span id="saveStatus" class="muted">الحفظ داخل مساحة المتصفح</span></div>
+ </div>
+</section>
+<section class="tools-section"><div class="section-head"><div><span class="kicker">02 / TOOLS</span><h2>أدوات الاستوديو</h2></div><span class="muted">خارطة التنفيذ</span></div>
+ <div class="tool-grid">
+  <article class="tool-card active-tool"><span class="tool-icon">▣</span><b>معاينة الفيديو</b><small>متاحة الآن</small><span class="status-dot">جاهزة</span></article>
+  <article class="tool-card active-tool"><span class="tool-icon">▤</span><b>حفظ المشروعات</b><small>تخزين محلي</small><span class="status-dot">جاهزة</span></article>
+  <article class="tool-card"><span class="tool-icon">✂</span><b>قص وتصدير</b><small>مرحلة التنفيذ التالية</small><span class="soon">قريبًا</span></article>
+  <article class="tool-card"><span class="tool-icon">CC</span><b>ترجمة تلقائية</b><small>نموذج محلي خفيف</small><span class="soon">قريبًا</span></article>
+  <article class="tool-card"><span class="tool-icon">♫</span><b>تنقية الصوت</b><small>معالجة وتحسين</small><span class="soon">قريبًا</span></article>
+  <article class="tool-card"><span class="tool-icon">✧</span><b>إنشاء بالذكاء الاصطناعي</b><small>حسب قدرة الجهاز</small><span class="soon">قيد التقييم</span></article>
+ </div>
+</section>
+<section class="projects-section"><div class="section-head"><div><span class="kicker">03 / LIBRARY</span><h2>مشروعاتك</h2></div><button id="refreshProjects" class="text-btn">تحديث</button></div><div id="projectList" class="project-list"><div class="empty-projects">لا توجد مشروعات محفوظة بعد.<br>استورد فيديو ثم اضغط «حفظ المشروع على الهاتف».</div></div></section>
+<footer><span class="brand-foot">SAMY AI VIDEO STUDIO</span><span>نسخة أولية · Mobile-first · Local-first</span></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
