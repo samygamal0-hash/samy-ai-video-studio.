@@ -28,7 +28,7 @@
 <section class="speech-panel">
 <div class="panel-title">تفريغ الكلام وترجمته</div>
 <p class="muted speech-note">يعالج الصوت على جهازك باستخدام Whisper. أول تشغيل يحتاج تنزيل النموذج (قد يتجاوز 100 MB)، وبعد التخزين المؤقت لا يحتاج تنزيله كل مرة. الترجمة المتاحة حاليًا إلى الإنجليزية.</p>
-<div class="speech-actions"><button id="speechBtn" class="secondary-btn" type="button">تفريغ الكلام وترجمته للإنجليزية</button><button id="speechCancel" class="secondary-btn" type="button" hidden>إيقاف</button></div>
+<label class="field">لغة الكلام في الفيديو<select id="speechLanguage"><option value="arabic" selected>العربية</option><option value="english">الإنجليزية</option><option value="french">الفرنسية</option><option value="spanish">الإسبانية</option><option value="german">الألمانية</option></select></label>\n<div class="speech-actions"><button id="speechBtn" class="secondary-btn" type="button">تفريغ الكلام وترجمته للإنجليزية</button><button id="speechCancel" class="secondary-btn" type="button" hidden>إيقاف</button></div>
 <progress id="speechProgress" max="100" value="0" hidden></progress>
 <p id="speechStatus" class="muted" aria-live="polite">استورد فيديو ثم ابدأ التفريغ.</p>
 <label class="field">النص الأصلي<textarea id="transcriptText" rows="5" placeholder="سيظهر الكلام المستخرج هنا"></textarea></label>
