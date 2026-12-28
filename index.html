@@ -19,11 +19,22 @@
 <div class="media-info"><span id="durationLabel">المدة: —</span><span id="sizeLabel">الحجم: —</span><span id="dimensionsLabel">الأبعاد: —</span></div>
 <div class="editor-panel">
 <div class="panel-title">إعدادات الإخراج</div>
-<label class="field">تصحيح اتجاه الفيديو<select id="rotationSelect"><option value="0">بدون تدوير</option><option value="90">تدوير 90° مع عقارب الساعة</option><option value="180">تدوير 180°</option><option value="270">تدوير 90° عكس عقارب الساعة</option></select></label>\n<label class="field">نسبة الفيديو<select id="aspectSelect"><option value="source">نفس أبعاد الفيديو الأصلي</option><option value="9:16">رأسي 9:16 — Reels / TikTok</option><option value="16:9">أفقي 16:9 — YouTube</option><option value="1:1">مربع 1:1</option></select></label>
+<label class="field">تصحيح اتجاه الفيديو<select id="rotationSelect"><option value="0">بدون تدوير</option><option value="90">تدوير 90° مع عقارب الساعة</option><option value="180">تدوير 180°</option><option value="270">تدوير 90° عكس عقارب الساعة</option></select></label>
+<label class="field">نسبة الفيديو<select id="aspectSelect"><option value="source">نفس أبعاد الفيديو الأصلي</option><option value="9:16">رأسي 9:16 — Reels / TikTok</option><option value="16:9">أفقي 16:9 — YouTube</option><option value="1:1">مربع 1:1</option></select></label>
 <div class="trim-panel"><div class="trim-heading"><b>قص المقطع</b><span class="muted">حدد البداية والنهاية</span></div>
 <label>بداية المقطع <output id="startOut">0:00</output><input id="startRange" type="range" min="0" max="1" value="0" step="0.1"></label>
 <label>نهاية المقطع <output id="endOut">0:00</output><input id="endRange" type="range" min="0" max="1" value="1" step="0.1"></label>
 <div class="button-row"><button id="previewStart" class="secondary-btn">معاينة من البداية</button><button id="setFull" class="secondary-btn">إلغاء القص</button></div></div>
+<section class="speech-panel">
+<div class="panel-title">تفريغ الكلام وترجمته</div>
+<p class="muted speech-note">يعالج الصوت على جهازك باستخدام Whisper. أول تشغيل يحتاج تنزيل النموذج (قد يتجاوز 100 MB)، وبعد التخزين المؤقت لا يحتاج تنزيله كل مرة. الترجمة المتاحة حاليًا إلى الإنجليزية.</p>
+<div class="speech-actions"><button id="speechBtn" class="secondary-btn" type="button">تفريغ الكلام وترجمته للإنجليزية</button><button id="speechCancel" class="secondary-btn" type="button" hidden>إيقاف</button></div>
+<progress id="speechProgress" max="100" value="0" hidden></progress>
+<p id="speechStatus" class="muted" aria-live="polite">استورد فيديو ثم ابدأ التفريغ.</p>
+<label class="field">النص الأصلي<textarea id="transcriptText" rows="5" placeholder="سيظهر الكلام المستخرج هنا"></textarea></label>
+<label class="field">الترجمة الإنجليزية<textarea id="translationText" rows="5" placeholder="English translation will appear here"></textarea></label>
+<div class="button-row"><button id="useTranscript" class="secondary-btn" type="button">استخدام النص الأصلي على الفيديو</button><button id="useTranslation" class="secondary-btn" type="button">استخدام الترجمة على الفيديو</button></div>
+</section>
 <label class="field">كتابة تظهر على الفيديو<textarea id="overlayText" rows="2" maxlength="180" placeholder="اكتب عنوانًا أو جملة قصيرة (اختياري)"></textarea></label>
 <label class="field">مستوى الصوت <output id="volumeOut">100%</output><input id="volumeRange" type="range" min="0" max="1" step="0.05" value="1"></label>
 <div class="export-box"><button id="exportBtn" class="primary-btn">تصدير الفيديو الآن</button><p id="exportStatus" class="muted">التصدير يتم أثناء تشغيل المقطع؛ اترك الصفحة مفتوحة حتى يكتمل.</p><progress id="exportProgress" max="100" value="0" hidden></progress><a id="downloadLink" class="download-link" hidden>تحميل الفيديو الناتج</a></div>
@@ -35,9 +46,9 @@
 <article class="tool-card active-tool"><span class="tool-icon">✂</span><b>قص وتصدير</b><small>تصدير WebM من الجهاز</small><span class="status-dot">جاهزة</span></article>
 <article class="tool-card active-tool"><span class="tool-icon">T</span><b>كتابة على الفيديو</b><small>عنوان أو نص ثابت</small><span class="status-dot">جاهزة</span></article>
 <article class="tool-card active-tool"><span class="tool-icon">♫</span><b>تحكم بالصوت</b><small>مستوى الصوت أثناء التصدير</small><span class="status-dot">جاهزة</span></article>
-<article class="tool-card"><span class="tool-icon">CC</span><b>تفريغ وترجمة تلقائية</b><small>تحتاج نموذج تعرف على الكلام</small><span class="soon">مرحلة لاحقة</span></article>
+<article class="tool-card active-tool"><span class="tool-icon">CC</span><b>تفريغ وترجمة تلقائية</b><small>Whisper محلي داخل المتصفح</small><span class="status-dot">تجريبية</span></article>
 <article class="tool-card"><span class="tool-icon">✧</span><b>توليد فيديو بالذكاء الاصطناعي</b><small>يتطلب مزودًا خارجيًا أو نموذجًا محليًا</small><span class="soon">مرحلة لاحقة</span></article>
 </div></section>
 <section class="projects-section"><div class="section-head"><div><span class="kicker">03 / LIBRARY</span><h2>مشروعاتك المحفوظة</h2></div><button id="refreshProjects" class="text-btn">تحديث</button></div><div id="projectList" class="project-list"><div class="empty-projects">لا توجد مشروعات محفوظة بعد.</div></div></section>
 <footer><span class="brand-foot">SAMY AI VIDEO STUDIO</span><span>Local-first · ملفاتك لا تغادر جهازك</span></footer>
-</main><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="app.js"></script></body></html>
+</main><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="app.js"></script><script type="module" src="speech.js"></script></body></html>
